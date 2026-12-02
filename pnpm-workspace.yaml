@@ -1,0 +1,14 @@
+minimumReleaseAgeExcludePrune: true
+
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  # 6.x backport published without provenance after 7.x had it; pulled in by @babel/core via nuxt (same as Kova)
+  - semver@6.3.1
+
+shellEmulator: true
+
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  # @nuxt/image resizes the screenshots at generate time
+  sharp: true

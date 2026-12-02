@@ -1,0 +1,181 @@
+/* The layers' order is declared in nuxt.config.ts, in a <style> at the top of <head>. `app` is lowest: bare element
+   defaults, which every Vuetify component and UnoCSS utility beats. */
+@layer app {
+  :root {
+    --font-ui: 'Inter';
+    --font-code: 'JetBrains Mono';
+    --v-font-body: var(--font-ui), system-ui, sans-serif;
+    --v-font-heading: var(--font-ui), system-ui, sans-serif;
+    --v-font-code: var(--font-code), ui-monospace, monospace;
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    /* Anchored sections land below the fixed app bar. */
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    margin: 0;
+    background-color: #0b0e17;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  ul,
+  ol,
+  figure,
+  pre {
+    margin: 0;
+  }
+
+  code,
+  pre {
+    font-family: var(--v-font-code);
+  }
+
+  img,
+  video {
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: rgba(var(--v-theme-brand), 0.55);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer vuetify-final {
+  .v-application,
+  .v-application__wrap,
+  .v-main {
+    background: transparent;
+  }
+
+  /* The frosted bar the header floats on. */
+  .panel {
+    background-color: rgba(var(--v-theme-surface), 0.72) !important;
+    backdrop-filter: blur(20px) saturate(140%);
+  }
+
+  /* The page's own ground: near-black with Kova blue washes and an ember glow, as the trailer's lit studio. Fixed,
+     because the content scrolls over it. */
+  .site-ground {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60rem 40rem at 50% -8%, rgba(var(--v-theme-brand), 0.34), transparent 65%),
+      radial-gradient(36rem 26rem at 88% 12%, rgba(var(--v-theme-ember), 0.1), transparent 70%),
+      radial-gradient(50rem 36rem at 8% 40%, rgba(var(--v-theme-primary-container), 0.16), transparent 70%),
+      rgb(var(--v-theme-background));
+  }
+
+  /* A faint grid fading out down the first screen: two gradients and a mask rather than an image. */
+  .site-grid {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 110svh;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(var(--v-theme-on-surface), 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(var(--v-theme-on-surface), 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(70rem 48rem at 50% 0%, #000, transparent 75%);
+  }
+
+  .hairline {
+    border: 1px solid rgba(var(--v-theme-on-surface), 0.1);
+  }
+
+  .card {
+    background: linear-gradient(
+      180deg,
+      rgba(var(--v-theme-surface-container-low), 0.9),
+      rgba(var(--v-theme-surface), 0.75)
+    );
+    border: 1px solid rgba(var(--v-theme-on-surface), 0.08);
+    border-radius: 20px;
+  }
+
+  /* Screenshots: a light rim and a blue bloom under the frame, so a dark UI shot doesn't dissolve into a dark page. */
+  .shot {
+    border: 1px solid rgba(var(--v-theme-on-surface), 0.12);
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgb(var(--v-theme-surface));
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.06) inset,
+      0 40px 90px -30px rgb(0 0 0 / 0.9),
+      0 0 120px -30px rgba(var(--v-theme-brand), 0.55);
+  }
+
+  /* `height: auto`: the width/height attributes only reserve the box before the file arrives. */
+  .shot img,
+  .shot video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .grad-text {
+    background: linear-gradient(100deg, #fff 10%, rgb(var(--v-theme-primary)) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* One reveal for every section, driven by the scroll position rather than an observer. Browsers without
+     scroll-driven animations, and anyone who asked for less motion, get the finished state. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        animation: reveal-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 40%;
+      }
+    }
+  }
+
+  @keyframes reveal-in {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .fade-in {
+    animation: fade-in 0.35s ease both;
+  }
+}

@@ -1,0 +1,61 @@
+# kova site
+
+The website for [Kova](https://github.com/tilenpirih/kova), a lightweight self-hosted git forge: the trailer, a
+screenshot tour, the benchmark against Gitea, Forgejo and GitLab, the YouTube tour with chapters, how to run it.
+
+Nuxt 4 + Vuetify 4 + UnoCSS, set up as Kova itself is (its theme, its CSS layers, its lint rules), prerendered to flat
+files and served by nginx.
+
+## Develop
+
+Node 26 (`.nvmrc`), pnpm 12 through corepack.
+
+```sh
+pnpm install
+pnpm dev          # http://localhost:3000
+pnpm lint         # pnpm lint:fix to fix
+pnpm typecheck
+pnpm generate     # the site in .output/public
+node scripts/check-assets.mjs   # every image, video and link the pages name exists in .output/public
+```
+
+## Deploy
+
+```sh
+docker build --build-arg SITE_URL=https://kova.example.com -t kova-site .
+docker run -p 8080:80 kova-site
+```
+
+`SITE_URL` makes `og:image`, `og:url` and the canonical links absolute; without it they point at the placeholder in
+`nuxt.config.ts`.
+
+## Where things come from
+
+| Path                          | What                                                                                                       |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `app/data/bench.json`         | A copy of Kova's `scripts/bench/results.json`. Copy it again after a new benchmark run.                     |
+| `app/data/compare.ts`         | The charts, tables and feature matrix, ported from Kova's `app/pages/compare.vue`.                          |
+| `app/data/site.ts`            | The words: from Kova's README. The tour's chapters from `scripts/demo-video/.work/out/*-chapters.txt`.      |
+| `public/shots`                | Kova's `docs/media` screenshots.                                                                           |
+| `public/forges`               | The benchmark's screenshots of git/git in each forge (`scripts/bench/.work/shots`), as WebP.                |
+| `public/media/trailer*.mp4`   | The trailer at 1080p30: AV1 (9 MB) for browsers that play it, H.264 (14 MB) for the rest.                  |
+| `public/media/*-poster.webp`  | The trailer's frame at 19.6 s; the tour's YouTube thumbnail.                                               |
+| `public/og.jpg`               | The social card, 1200×630, from the same trailer frame.                                                    |
+
+Re-encoding the trailer from a new cut:
+
+```sh
+ffmpeg -i kova-trailer.mp4 -vf fps=30 -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 128k public/media/trailer.mp4
+ffmpeg -i kova-trailer.mp4 -vf fps=30 -c:v libsvtav1 -preset 5 -crf 36 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 128k public/media/trailer-av1.mp4
+```
+
+## Why it's fast
+
+- Prerendered HTML; `@nuxt/image` writes every screenshot size at generate time (each `sizes` entry needs a
+  breakpoint prefix, `xs:100vw`, or it asks for a 1×1 image; the asset check catches it).
+- The trailer is a responsive poster image until someone presses play; the YouTube tour is a picture until then too.
+- One stylesheet (`cssCodeSplit: false`), no inlined styles, CSS layers declared first in `<head>` (as Kova and the
+  portfolio do).
+- The header is a plain `<header>` and the phone menu a native popover; the FAQ is `<details>`, the comparison slider
+  a range input. Vuetify is there for buttons and the theme.
+- Inter is one variable font file; nothing on the page is italic, so the italic file is never fetched.
