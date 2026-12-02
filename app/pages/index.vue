@@ -155,7 +155,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
             Installable as an app, with push notifications.
           </p>
         </div>
-        <div class="phones flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 lg:mx-0 lg:px-0">
+        <div class="phones flex items-start gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 lg:mx-0 lg:px-0">
           <div v-for="p in PHONES" :key="p.file" class="phone snap-center shrink-0 reveal">
             <nuxt-img :src="`/shots/${p.file}.webp`" :alt="p.alt" width="540" height="960" sizes="xs:200px md:230px" densities="x1 x2" loading="lazy" />
           </div>
