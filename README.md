@@ -31,22 +31,22 @@ docker run -p 8080:80 kova-site
 
 ## Where things come from
 
-| Path                          | What                                                                                                       |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `app/data/bench.json`         | A copy of Kova's `scripts/bench/results.json`. Copy it again after a new benchmark run.                     |
-| `app/data/compare.ts`         | The charts, tables and feature matrix, ported from Kova's `app/pages/compare.vue`.                          |
-| `app/data/site.ts`            | The words: from Kova's README. The tour's chapters from `scripts/demo-video/.work/out/*-chapters.txt`.      |
-| `public/shots`                | Kova's `docs/media` screenshots.                                                                           |
-| `public/forges`               | The benchmark's screenshots of git/git in each forge (`scripts/bench/.work/shots`), as WebP.                |
-| `public/media/trailer*.mp4`   | The trailer at 1080p30: AV1 (9 MB) for browsers that play it, H.264 (14 MB) for the rest.                  |
-| `public/media/*-poster.webp`  | The trailer's frame at 19.6 s; the tour's YouTube thumbnail.                                               |
-| `public/og.jpg`               | The social card, 1200×630, from the same trailer frame.                                                    |
+| Path                         | What                                                                                                   |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `app/data/bench.json`        | A copy of Kova's `scripts/bench/results.json`. Copy it again after a new benchmark run.                |
+| `app/data/compare.ts`        | The charts, tables and feature matrix, ported from Kova's `app/pages/compare.vue`.                     |
+| `app/data/site.ts`           | The words: from Kova's README. The tour's chapters from `scripts/demo-video/.work/out/*-chapters.txt`. |
+| `public/shots`               | Kova's `docs/media` screenshots.                                                                       |
+| `public/forges`              | The benchmark's screenshots of git/git in each forge (`scripts/bench/.work/shots`), as WebP.           |
+| `public/media/trailer*.mp4`  | The trailer (`CUT=blue`) at 1080p30: AV1 (9 MB) for browsers that play it, H.264 (10 MB) for the rest. |
+| `public/media/*-poster.webp` | The trailer's frame at 20.2 s; the tour's YouTube thumbnail.                                           |
+| `public/og.jpg`              | The social card, 1200×630, from the same trailer frame.                                                |
 
 Re-encoding the trailer from a new cut:
 
 ```sh
-ffmpeg -i kova-trailer.mp4 -vf fps=30 -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 128k public/media/trailer.mp4
-ffmpeg -i kova-trailer.mp4 -vf fps=30 -c:v libsvtav1 -preset 5 -crf 36 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 128k public/media/trailer-av1.mp4
+ffmpeg -i kova-trailer-blue.mp4 -vf fps=30 -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 128k public/media/trailer.mp4
+ffmpeg -i kova-trailer-blue.mp4 -vf fps=30 -c:v libsvtav1 -preset 5 -crf 36 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 128k public/media/trailer-av1.mp4
 ```
 
 ## Why it's fast
@@ -56,6 +56,7 @@ ffmpeg -i kova-trailer.mp4 -vf fps=30 -c:v libsvtav1 -preset 5 -crf 36 -pix_fmt 
 - The trailer is a responsive poster image until someone presses play; the YouTube tour is a picture until then too.
 - One stylesheet (`cssCodeSplit: false`), no inlined styles, CSS layers declared first in `<head>` (as Kova and the
   portfolio do).
-- The header is a plain `<header>` and the phone menu a native popover; the FAQ is `<details>`, the comparison slider
-  a range input. Vuetify is there for buttons and the theme.
+- The header is a plain `<header>` (no v-app-bar and its layout system). The phone menu is vuetify0's Popover, the
+  native popover anchored by CSS with a CSS transition (v-menu and v-list were 26 KB gz); the FAQ is
+  v-expansion-panels (3.5 KB). The comparison slider is a range input.
 - Inter is one variable font file; nothing on the page is italic, so the italic file is never fetched.

@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { mdiGithub, mdiMenu } from '@mdi/js'
+import { PopoverActivator, PopoverContent, PopoverRoot } from '@vuetify/v0'
 import { GITHUB } from '~/data/site'
 
-// A plain fixed header and a native popover for the phone menu: v-app-bar and v-menu brought Vuetify's layout system,
-// VOverlay and VList (with its group, avatar and badge) into every page's first download for one bar and five links.
-// Absolute anchors, so the same bar works from /compare.
+// A plain fixed header (v-app-bar would bring Vuetify's layout system). The phone menu is vuetify0's Popover: the
+// native popover (top layer, Esc and outside click close it) anchored by CSS, no JS positioning; v-menu and v-list
+// cost ~26 KB gz for six links. Absolute anchors, so the same bar works from /compare.
 const links = [
   { title: 'Features', to: '/#features' },
   { title: 'Compare', to: '/compare' },
@@ -12,7 +13,7 @@ const links = [
   { title: 'Run it', to: '/#run' },
   { title: 'FAQ', to: '/#faq' },
 ]
-const menu = ref<HTMLElement>()
+const open = ref(false)
 </script>
 
 <template>
@@ -44,42 +45,73 @@ const menu = ref<HTMLElement>()
         Get started
       </v-btn>
 
-      <v-btn class="md:hidden" variant="text" :icon="mdiMenu" aria-label="Menu" popovertarget="site-menu" />
-      <nav id="site-menu" ref="menu" popover class="site-menu" aria-label="Menu">
-        <nuxt-link v-for="link in links" :key="link.to" :to="link.to" class="site-menu-item" @click="menu?.hidePopover()">
-          {{ link.title }}
-        </nuxt-link>
-        <nuxt-link to="/#run" class="site-menu-item text-primary" @click="menu?.hidePopover()">
-          Get started
-        </nuxt-link>
-      </nav>
+      <popover-root v-model="open">
+        <popover-activator v-slot="{ attrs }" renderless>
+          <v-btn v-bind="attrs" class="md:hidden" variant="text" :icon="mdiMenu" aria-label="Menu" />
+        </popover-activator>
+        <popover-content as="nav" position-area="bottom span-left" class="site-menu" aria-label="Menu" style="margin-top: 8px">
+          <nuxt-link v-for="link in links" :key="link.to" :to="link.to" class="site-menu-item" @click="open = false">
+            {{ link.title }}
+          </nuxt-link>
+          <nuxt-link to="/#run" class="site-menu-item text-primary" @click="open = false">
+            Get started
+          </nuxt-link>
+        </popover-content>
+      </popover-root>
     </div>
   </header>
 </template>
 
 <style scoped>
-/* In the top layer, under the bar's right edge. */
 .site-menu {
-  position: fixed;
-  inset: 60px 12px auto auto;
-  margin: 0;
   min-width: 200px;
   padding: 6px;
   border: 1px solid rgba(var(--v-theme-on-surface), 0.1);
   border-radius: 14px;
-  background: rgb(var(--v-theme-surface-container-high));
+  background: rgba(var(--v-theme-surface-container-high), 0.7);
+  backdrop-filter: blur(20px) saturate(160%);
   color: rgb(var(--v-theme-on-surface));
-  box-shadow: 0 20px 50px -10px rgb(0 0 0 / 0.7);
+  box-shadow: 0 20px 50px -10px rgb(0 0 0 / 0.6);
+  flex-direction: column;
+  transform-origin: top right;
 }
 .site-menu:popover-open {
   display: flex;
-  flex-direction: column;
+}
+/* Fades and drops in from the button, out the same way; display and overlay stay until it's done. */
+@media (prefers-reduced-motion: no-preference) {
+  .site-menu {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+    transition:
+      opacity 0.16s ease,
+      transform 0.2s cubic-bezier(0.2, 0, 0, 1),
+      display 0.2s allow-discrete,
+      overlay 0.2s allow-discrete;
+  }
+  .site-menu:popover-open {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .site-menu:popover-open {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.96);
+    }
+  }
+}
+/* Without CSS anchor positioning: under the bar's right edge. */
+@supports not (position-area: bottom) {
+  .site-menu {
+    inset: 56px 12px auto auto;
+  }
 }
 .site-menu-item {
   padding: 12px 14px;
   border-radius: 10px;
   font-size: 0.9375rem;
   font-weight: 500;
+  transition: background-color 0.15s;
 }
 .site-menu-item:hover,
 .site-menu-item:focus-visible {

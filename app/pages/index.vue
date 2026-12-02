@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { mdiArrowRight, mdiChevronDown, mdiGithub, mdiScaleBalance } from '@mdi/js'
+import { mdiArrowRight, mdiGithub, mdiScaleBalance } from '@mdi/js'
 import { CHARTS, forge, secs, size, times } from '~/data/compare'
 import { CAPABILITIES, FAQ, GITHUB, PHONES, STACK, WHY } from '~/data/site'
 
@@ -324,17 +324,16 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
           Questions people ask
         </h2>
       </div>
-      <div class="flex flex-col gap-2">
-        <details v-for="f in FAQ" :key="f.q" class="faq card reveal">
-          <summary class="flex items-center justify-between gap-4 cursor-pointer px-5 py-4 text-title-medium">
+      <v-expansion-panels gap="8" :rounded="[20, 20]" flat bg-color="transparent" eager>
+        <v-expansion-panel v-for="f in FAQ" :key="f.q" class="card reveal">
+          <v-expansion-panel-title class="text-title-medium">
             {{ f.q }}
-            <svg viewBox="0 0 24 24" class="chev size-5 shrink-0 text-medium-emphasis" fill="currentColor" aria-hidden="true"><path :d="mdiChevronDown" /></svg>
-          </summary>
-          <p class="px-5 pb-5 text-body-medium text-medium-emphasis">
+          </v-expansion-panel-title>
+          <v-expansion-panel-text class="text-body-medium text-medium-emphasis">
             {{ f.a }}
-          </p>
-        </details>
-      </div>
+          </v-expansion-panel-text>
+        </v-expansion-panel>
+      </v-expansion-panels>
     </section>
 
     <!-- Closing -->
@@ -467,19 +466,6 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
     left: 12px;
     translate: 0 -50%;
   }
-}
-
-.faq summary {
-  list-style: none;
-}
-.faq summary::-webkit-details-marker {
-  display: none;
-}
-.faq[open] .chev {
-  rotate: 180deg;
-}
-.chev {
-  transition: rotate 0.2s ease;
 }
 
 .closing {

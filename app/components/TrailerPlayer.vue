@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { mdiPlay } from '@mdi/js'
 
-// The poster is a responsive <img> (the page's largest paint, sized per screen); the 9–14 MB film is fetched only once
+// The poster is a responsive <img> (the page's largest paint, sized per screen); the 9–10 MB film is fetched only once
 // someone presses play. The click is the user gesture that lets it start with sound.
 const playing = ref(false)
 const start = (el: unknown) => (el as HTMLVideoElement | null)?.play().catch(() => {})

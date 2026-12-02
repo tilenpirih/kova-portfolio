@@ -104,34 +104,38 @@ const shotPage = ref<keyof typeof PAGES>('commit')
         </table>
       </div>
 
-      <details class="card px-5 py-4 text-body-medium text-medium-emphasis">
-        <summary class="cursor-pointer text-on-surface text-title-small">
-          How it was measured
-        </summary>
-        <ul class="list-disc pl-6 mt-3 flex flex-col gap-1.5">
-          <li>
-            {{ R.machine.cpu }}, {{ R.machine.ramGB }} GB RAM, Docker {{ R.machine.docker }}, {{ R.machine.browser }};
-            {{ MEASURED[0]?.date }}. Each forge on 4 of its cores, as on a small server (GitLab starts a worker per core it
-            sees); the browser, the load and the git clients on the others. Nothing else ran meanwhile.
-          </li>
-          <li>
-            Each forge's official image as its docs install it, nothing tuned: SQLite for Gitea and Forgejo, the Omnibus
-            image for GitLab. "Tuned down" is GitLab with its docs' memory-constrained settings (one Puma process, ten
-            Sidekiq threads, no Prometheus).
-          </li>
-          <li>Memory is what docker stats shows: the container's memory without the page cache the kernel can drop.</li>
-          <li>
-            Pages: from navigating until the page's content is visible (a line of the file, the README's title, the newest
-            commit), in a fresh browser profile, median of five after one that warms the server. Downloads are those of
-            the first visit until the network is quiet. Straight to the container, no proxy in front.
-          </li>
-          <li>Load: 16 clients asking one after another for 15 seconds; requests a second and the 99th percentile.</li>
-          <li>
-            Run it yourself: <code>scripts/bench/bench.mjs</code> in Kova's repository (its header says how), results in
-            <code>scripts/bench/results.json</code>.
-          </li>
-        </ul>
-      </details>
+      <v-expansion-panels :rounded="[20, 20]" flat bg-color="transparent" eager>
+        <v-expansion-panel class="card">
+          <v-expansion-panel-title class="text-title-small">
+            How it was measured
+          </v-expansion-panel-title>
+          <v-expansion-panel-text class="text-body-medium text-medium-emphasis">
+            <ul class="list-disc pl-6 flex flex-col gap-1.5">
+              <li>
+                {{ R.machine.cpu }}, {{ R.machine.ramGB }} GB RAM, Docker {{ R.machine.docker }}, {{ R.machine.browser }};
+                {{ MEASURED[0]?.date }}. Each forge on 4 of its cores, as on a small server (GitLab starts a worker per core it
+                sees); the browser, the load and the git clients on the others. Nothing else ran meanwhile.
+              </li>
+              <li>
+                Each forge's official image as its docs install it, nothing tuned: SQLite for Gitea and Forgejo, the Omnibus
+                image for GitLab. "Tuned down" is GitLab with its docs' memory-constrained settings (one Puma process, ten
+                Sidekiq threads, no Prometheus).
+              </li>
+              <li>Memory is what docker stats shows: the container's memory without the page cache the kernel can drop.</li>
+              <li>
+                Pages: from navigating until the page's content is visible (a line of the file, the README's title, the newest
+                commit), in a fresh browser profile, median of five after one that warms the server. Downloads are those of
+                the first visit until the network is quiet. Straight to the container, no proxy in front.
+              </li>
+              <li>Load: 16 clients asking one after another for 15 seconds; requests a second and the 99th percentile.</li>
+              <li>
+                Run it yourself: <code>scripts/bench/bench.mjs</code> in Kova's repository (its header says how), results in
+                <code>scripts/bench/results.json</code>.
+              </li>
+            </ul>
+          </v-expansion-panel-text>
+        </v-expansion-panel>
+      </v-expansion-panels>
     </section>
 
     <section class="flex flex-col gap-4" aria-labelledby="shots">
