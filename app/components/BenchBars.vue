@@ -37,21 +37,6 @@ const rows = computed(() => bars(props.chart))
 }
 .bar {
   min-width: 4px;
-  transform-origin: left;
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .bar {
-      animation: bar-grow linear both;
-      animation-timeline: view();
-      animation-range: entry 30% cover 35%;
-    }
-  }
-}
-@keyframes bar-grow {
-  from {
-    transform: scaleX(0);
-  }
 }
 .is-kova {
   background: linear-gradient(90deg, rgb(var(--v-theme-brand)), rgb(var(--v-theme-primary)));

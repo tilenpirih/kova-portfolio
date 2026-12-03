@@ -159,7 +159,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
         </p>
       </div>
       <div class="grid gap-3 md:grid-cols-2">
-        <bench-bars v-for="c in HOME_CHARTS" :key="c.title" :chart="c" class="reveal" />
+        <bench-bars v-for="c in HOME_CHARTS" :key="c.title" :chart="c" />
       </div>
 
       <div class="flex flex-col gap-4 mt-6">
