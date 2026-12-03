@@ -31,6 +31,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
 
 <template>
   <div class="relative">
+    <div class="site-graph" />
     <!-- Hero -->
     <section class="wrap pt-14 sm:pt-20 pb-10 flex flex-col gap-6">
       <h1 class="text-hero max-w-[52rem]">
@@ -89,7 +90,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
         </p>
       </div>
       <div class="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
-        <div v-for="w in WHY" :key="w.title" class="hairline !border-x-0 !border-b-0 pt-4 flex flex-col gap-2">
+        <div v-for="w in WHY" :key="w.title" class="hairline !border-x-0 !border-b-0 pt-4 flex flex-col gap-2 reveal">
           <h3 class="text-title-medium">
             {{ w.title }}
           </h3>
@@ -107,13 +108,13 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
           What it looks like.
         </h2>
       </div>
-      <shot-gallery />
+      <shot-gallery class="reveal" />
     </section>
 
     <!-- Capabilities -->
     <section class="wrap py-12">
       <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-        <div v-for="c in CAPABILITIES" :key="c.title" class="card p-6 flex flex-col gap-4">
+        <div v-for="c in CAPABILITIES" :key="c.title" class="card p-6 flex flex-col gap-4 reveal">
           <h3 class="text-title-large">
             {{ c.title }}
           </h3>
@@ -139,7 +140,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
           </p>
         </div>
         <div class="phones flex items-start gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 lg:mx-0 lg:px-0">
-          <div v-for="p in PHONES" :key="p.file" class="phone snap-center shrink-0">
+          <div v-for="p in PHONES" :key="p.file" class="phone snap-center shrink-0 reveal">
             <nuxt-img :src="`/shots/${p.file}.webp`" :alt="p.alt" width="540" height="960" sizes="xs:200px md:230px" densities="x1 x2" loading="lazy" />
           </div>
         </div>
@@ -158,7 +159,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
         </p>
       </div>
       <div class="grid gap-3 md:grid-cols-2">
-        <bench-bars v-for="c in HOME_CHARTS" :key="c.title" :chart="c" />
+        <bench-bars v-for="c in HOME_CHARTS" :key="c.title" :chart="c" class="reveal" />
       </div>
 
       <div class="flex flex-col gap-4 mt-6">
@@ -170,7 +171,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
             Drag across the picture: Kova on the left, the other forge on the right.
           </p>
         </div>
-        <compare-slider />
+        <compare-slider class="reveal" />
       </div>
 
       <div class="flex justify-center">
@@ -190,7 +191,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
           A small web agency working on a client's website, on Kova's demo data, narrated. Jump to any chapter.
         </p>
       </div>
-      <tour-player />
+      <tour-player class="reveal" />
     </section>
 
     <!-- Run it -->
@@ -204,7 +205,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
           becomes the site admin; everything to back up is the <code class="text-primary">/data</code> volume.
         </p>
       </div>
-      <div class="max-w-[46rem] w-full flex flex-col gap-3">
+      <div class="max-w-[46rem] w-full flex flex-col gap-3 reveal">
         <code-block :code="RUN" />
         <p class="text-body-small text-medium-emphasis">
           Upgrading is <code>docker compose pull &amp;&amp; docker compose up -d</code>; the database is copied before
@@ -213,7 +214,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
         </p>
       </div>
       <div class="grid gap-4 lg:grid-cols-2 mt-4">
-        <div class="min-w-0 flex flex-col gap-3">
+        <div class="min-w-0 flex flex-col gap-3 reveal">
           <div>
             <h3 class="text-title-large">
               CI on runners you already know
@@ -225,7 +226,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
           </div>
           <code-block :code="RUNNER" />
         </div>
-        <div class="min-w-0 flex flex-col gap-3">
+        <div class="min-w-0 flex flex-col gap-3 reveal">
           <div>
             <h3 class="text-title-large">
               Your AI assistant, as you
@@ -255,7 +256,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
           <span v-for="s in STACK" :key="s" class="rounded-lg hairline bg-surface/60 px-2.5 py-1 text-label-small text-medium-emphasis">{{ s }}</span>
         </div>
       </div>
-      <div class="arch" aria-label="Architecture: browsers and git clients talk to one Node process, which spawns git on bare repositories and keeps the rest in SQLite">
+      <div class="arch reveal" aria-label="Architecture: browsers and git clients talk to one Node process, which spawns git on bare repositories and keeps the rest in SQLite">
         <div class="flex flex-col gap-2">
           <div class="node">
             Browser
@@ -316,7 +317,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
 
     <!-- Closing -->
     <section class="wrap py-10">
-      <div class="card px-6 py-10 sm:px-10 flex flex-col md:flex-row md:items-center gap-6">
+      <div class="card reveal px-6 py-10 sm:px-10 flex flex-col md:flex-row md:items-center gap-6">
         <div class="flex-1 flex flex-col gap-2">
           <h2 class="text-section">
             Plain git underneath.

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" fill="none" stroke-width="1.5">
+  <!-- A git log graph, tiled across the top of the page: two long-lived lanes (Kova blue), feature branches forking off
+       and merging back (grey), HEAD in the logo's orange. The tile's edges line up: lanes 160, 360 and 460 run through. -->
+  <g stroke="#2f6bdb">
+    <path d="M0 160H960M0 360H960" />
+  </g>
+  <g stroke="#8c909f">
+    <path d="M60 160C90 160 90 60 120 60H320C350 60 350 160 380 160" />
+    <path d="M440 160C470 160 470 260 500 260H780C810 260 810 360 840 360" />
+    <path d="M240 360C270 360 270 460 300 460H580C610 460 610 360 640 360" />
+    <path d="M740 360C770 360 770 460 800 460H960M0 460H60C90 460 90 360 120 360" />
+  </g>
+  <g fill="#0b0e17" stroke="#8c909f">
+    <circle cx="180" cy="60" r="4" />
+    <circle cx="260" cy="60" r="4" />
+    <circle cx="560" cy="260" r="4" />
+    <circle cx="640" cy="260" r="4" />
+    <circle cx="720" cy="260" r="4" />
+    <circle cx="360" cy="460" r="4" />
+    <circle cx="440" cy="460" r="4" />
+    <circle cx="520" cy="460" r="4" />
+    <circle cx="860" cy="460" r="4" />
+    <circle cx="20" cy="460" r="4" />
+  </g>
+  <g fill="#2f6bdb">
+    <circle cx="60" cy="160" r="4.5" />
+    <circle cx="380" cy="160" r="4.5" />
+    <circle cx="440" cy="160" r="4.5" />
+    <circle cx="120" cy="360" r="4.5" />
+    <circle cx="240" cy="360" r="4.5" />
+    <circle cx="640" cy="360" r="4.5" />
+    <circle cx="740" cy="360" r="4.5" />
+    <circle cx="840" cy="360" r="4.5" />
+  </g>
+  <circle cx="900" cy="160" r="5" fill="#ff8a3d" />
+  <circle cx="900" cy="160" r="10" stroke="#ff8a3d" stroke-opacity=".5" />
+</svg>
