@@ -35,7 +35,7 @@ export default defineConfig({
     'eyebrow': 'font-body text-[.75rem] font-[700] tracking-[.14em] uppercase text-ember',
     // The trailer's type: Inter, heavy and tight.
     'text-hero': 'font-heading text-[2.6rem] sm:text-[3.6rem] lg:text-[4.6rem] font-[800] leading-[1.02] tracking-[-.035em]',
-    'text-section': 'font-heading text-[2rem] sm:text-[2.6rem] font-[800] leading-[1.08] tracking-[-.03em]',
+    'text-section': 'font-heading text-[1.75rem] sm:text-[2.25rem] font-[700] leading-[1.15] tracking-[-.02em]',
     'text-display-small': 'font-heading text-[2.25rem] font-[800] leading-[1.1] tracking-[-.02em]',
     'text-headline-small': 'font-heading text-[1.5rem] font-[700] leading-[1.3] tracking-[-.01em]',
     'text-title-large': 'font-heading text-[1.25rem] font-[700] leading-[1.3] tracking-[-.005em]',

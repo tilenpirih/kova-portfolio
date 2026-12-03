@@ -26,12 +26,12 @@ const start = (el: unknown) => (el as HTMLVideoElement | null)?.play().catch(() 
         alt=""
         width="1920"
         height="1080"
-        sizes="xs:100vw lg:1100px"
+        sizes="xs:100vw lg:1152px"
         :preload="{ fetchPriority: 'high' }"
         fetchpriority="high"
         class="absolute inset-0 !h-full object-cover transition-transform duration-500 group-hover:scale-102"
       />
-      <span class="absolute left-3 bottom-3 sm:left-6 sm:bottom-6 flex items-center gap-2 sm:gap-3 rounded-full bg-brand text-on-brand pl-1.5 pr-4 py-1.5 sm:pr-6 sm:py-2 shadow-[0_10px_40px_rgba(47,107,219,.6)] transition-transform duration-200 group-hover:scale-105">
+      <span class="absolute left-3 bottom-3 sm:left-6 sm:bottom-6 flex items-center gap-2 sm:gap-3 rounded-full bg-brand text-on-brand pl-1.5 pr-4 py-1.5 sm:pr-6 sm:py-2 shadow-lg transition-transform duration-200 group-hover:scale-105">
         <span class="grid place-items-center size-8 sm:size-11 rounded-full bg-white text-brand">
           <svg viewBox="0 0 24 24" class="size-5 sm:size-7 ml-0.5" fill="currentColor" aria-hidden="true"><path :d="mdiPlay" /></svg>
         </span>

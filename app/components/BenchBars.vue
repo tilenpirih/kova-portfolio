@@ -40,6 +40,5 @@ const rows = computed(() => bars(props.chart))
 }
 .is-kova {
   background: linear-gradient(90deg, rgb(var(--v-theme-brand)), rgb(var(--v-theme-primary)));
-  box-shadow: 0 0 14px rgba(var(--v-theme-brand), 0.6);
 }
 </style>

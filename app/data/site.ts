@@ -1,15 +1,13 @@
-import { mdiAccountGroupOutline, mdiCheckDecagramOutline, mdiCodeBraces, mdiFeather, mdiGit, mdiPaletteOutline, mdiSourcePull, mdiTimerOutline, mdiViewColumnOutline } from '@mdi/js'
-
 export const GITHUB = 'https://github.com/tilenpirih/kova'
 export const YOUTUBE_ID = 'tvsuHnNdeog'
 
 // The words are the README's (~/Work/self-hosted-git/README.md).
 export const WHY = [
-  { icon: mdiFeather, title: 'Light', text: 'One Node process spawns git for everything git does and keeps the rest in one SQLite file. Under 80 MB of RAM idle; the image caps the heap at 192 MB.' },
-  { icon: mdiGit, title: 'Plain git on disk', text: 'Repositories are ordinary bare repos in a folder. Stop Kova and they still clone; copy one in and it shows up, ready to adopt.' },
-  { icon: mdiPaletteOutline, title: 'A modern UI', text: 'Vuetify 4 and Material 3, a virtualized file tree and a real diff viewer: thousands of files and long diffs stay smooth. ⌘K goes anywhere.' },
-  { icon: mdiTimerOutline, title: 'Work tracking included', text: 'Boards per repository and per organization, a stopwatch, time reports with an hourly rate. What small teams usually bolt on with another tool.' },
-  { icon: mdiCheckDecagramOutline, title: 'GitHub\'s shapes', text: 'GitHub\'s URLs, its webhook JSON and its commit status API, so the CI and chat integrations you already have keep working.' },
+  { title: 'Light', text: 'One Node process spawns git for everything git does and keeps the rest in one SQLite file. Under 80 MB of RAM idle; the image caps the heap at 192 MB.' },
+  { title: 'Plain git on disk', text: 'Repositories are ordinary bare repos in a folder. Stop Kova and they still clone; copy one in and it shows up, ready to adopt.' },
+  { title: 'A modern UI', text: 'Vuetify 4 and Material 3, a virtualized file tree and a real diff viewer: thousands of files and long diffs stay smooth. ⌘K goes anywhere.' },
+  { title: 'Work tracking included', text: 'Boards per repository and per organization, a stopwatch, time reports with an hourly rate. What small teams usually bolt on with another tool.' },
+  { title: 'GitHub\'s shapes', text: 'GitHub\'s URLs, its webhook JSON and its commit status API, so the CI and chat integrations you already have keep working.' },
 ]
 
 export const GALLERY = [
@@ -33,10 +31,10 @@ export const PHONES = [
 ]
 
 export const CAPABILITIES = [
-  { icon: mdiCodeBraces, title: 'Read and write code', items: ['A virtualized, searchable file tree for the whole repository', 'Highlighted files, blame, history, line links', 'Split or unified diffs with the changed files as a tree', 'Code search per repository (git grep)', 'Edit, upload, rename and move files in the browser, as a commit or a pull request', 'Git LFS, protocol v2, partial clones, SSH built in'] },
-  { icon: mdiSourcePull, title: 'Review and merge', items: ['Line comments in threads, on several lines at once', 'Suggested changes, applied with a click', 'Pending reviews, approvals, files marked viewed', 'Merge, squash or rebase without a worktree', 'Conflicts resolved in the browser', 'Protected branches and required status checks, on HTTP and SSH pushes alike'] },
-  { icon: mdiViewColumnOutline, title: 'Plan and track', items: ['Issues with labels, milestones and several assignees', 'A kanban board per repository and per organization, by touch too', 'Confidential, repeating and movable issues; a branch from an issue', 'A stopwatch in the header, time typed as from–to or a duration', 'Reports by person, issue, repository or day; an hourly rate; CSV', '"Fixes #12" in a commit closes the issue'] },
-  { icon: mdiAccountGroupOutline, title: 'People and around it', items: ['Organizations with teams and subgroups; collaborators by role', 'Passwords, TOTP, sign-in with GitHub, Google or OpenID Connect', 'GitHub Actions workflows on act_runner or Forgejo\'s runner', 'Webhooks in GitHub\'s JSON, or Slack, Mattermost and Discord messages', 'Wiki, snippets, releases, pull and push mirrors', 'An MCP server: Claude Code, Cursor and the like work on issues and pull requests as you'] },
+  { title: 'Read and write code', items: ['A virtualized, searchable file tree for the whole repository', 'Highlighted files, blame, history, line links', 'Split or unified diffs with the changed files as a tree', 'Code search per repository (git grep)', 'Edit, upload, rename and move files in the browser, as a commit or a pull request', 'Git LFS, protocol v2, partial clones, SSH built in'] },
+  { title: 'Review and merge', items: ['Line comments in threads, on several lines at once', 'Suggested changes, applied with a click', 'Pending reviews, approvals, files marked viewed', 'Merge, squash or rebase without a worktree', 'Conflicts resolved in the browser', 'Protected branches and required status checks, on HTTP and SSH pushes alike'] },
+  { title: 'Plan and track', items: ['Issues with labels, milestones and several assignees', 'A kanban board per repository and per organization, by touch too', 'Confidential, repeating and movable issues; a branch from an issue', 'A stopwatch in the header, time typed as from–to or a duration', 'Reports by person, issue, repository or day; an hourly rate; CSV', '"Fixes #12" in a commit closes the issue'] },
+  { title: 'People and around it', items: ['Organizations with teams and subgroups; collaborators by role', 'Passwords, TOTP, sign-in with GitHub, Google or OpenID Connect', 'GitHub Actions workflows on act_runner or Forgejo\'s runner', 'Webhooks in GitHub\'s JSON, or Slack, Mattermost and Discord messages', 'Wiki, snippets, releases, pull and push mirrors', 'An MCP server: Claude Code, Cursor and the like work on issues and pull requests as you'] },
 ]
 
 // The tour on YouTube, chapter by chapter (scripts/demo-video/.work/out/kova-tour-hf-chapters.txt).

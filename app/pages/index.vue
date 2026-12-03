@@ -31,24 +31,18 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
 
 <template>
   <div class="relative">
-    <div class="site-grid" />
-
     <!-- Hero -->
-    <section class="wrap pt-14 sm:pt-20 pb-10 flex flex-col items-center text-center gap-6">
-      <span class="inline-flex items-center gap-2 rounded-full hairline bg-surface/60 px-3 py-1 text-label-small text-medium-emphasis">
-        <span class="size-1.5 rounded-full bg-ember shadow-[0_0_10px_rgb(255_138_61)]" />
-        Self-hosted · One container · AGPL-3.0
-      </span>
-      <h1 class="text-hero max-w-[56rem]">
-        <span class="grad-text">A git forge you host</span> <span class="text-ember">yourself.</span>
+    <section class="wrap pt-14 sm:pt-20 pb-10 flex flex-col gap-6">
+      <h1 class="text-hero max-w-[52rem]">
+        A git forge you host yourself.
       </h1>
       <p class="lead text-[1.125rem]">
         Code, pull requests with review, issues on kanban boards and time tracking, with a UI you don't mind spending the
         day in. One Node process, the git binary and one SQLite file: one container and one folder to back up.
       </p>
-      <div class="flex flex-wrap justify-center gap-3">
+      <div class="flex flex-wrap gap-3">
         <v-btn to="/#run" :active="false" color="brand" size="large" variant="flat" :append-icon="mdiArrowRight">
-          Get started
+          Install
         </v-btn>
         <v-btn to="/compare" size="large" variant="outlined" class="!border-on-surface/20" :prepend-icon="mdiScaleBalance">
           Compare with Gitea and GitLab
@@ -57,7 +51,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
           Source
         </v-btn>
       </div>
-      <div class="w-full max-w-[1100px] mt-6">
+      <div class="w-full mt-6">
         <trailer-player />
       </div>
     </section>
@@ -65,7 +59,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
     <!-- Numbers -->
     <section class="wrap py-10" aria-label="Measured">
       <div class="grid gap-3 grid-cols-2 lg:grid-cols-4">
-        <div v-for="s in STATS" :key="s.label" class="card p-5 reveal">
+        <div v-for="s in STATS" :key="s.label" class="card p-5">
           <div class="text-[2rem] sm:text-[2.5rem] font-800 tracking-[-.03em] leading-none text-primary tabular-nums">
             {{ s.value }}
           </div>
@@ -77,7 +71,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
           </div>
         </div>
       </div>
-      <p class="text-body-small text-medium-emphasis text-center mt-4">
+      <p class="text-body-small text-medium-emphasis mt-4">
         The same repository, git/git, in each forge on the same 4 cores, one at a time.
         <nuxt-link to="/compare" class="text-primary underline underline-offset-3">How it was measured</nuxt-link>
       </p>
@@ -85,21 +79,17 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
 
     <!-- Why -->
     <section id="features" class="wrap py-16 flex flex-col gap-10">
-      <div class="flex flex-col items-center text-center gap-3 reveal">
-        <span class="eyebrow">Why Kova</span>
+      <div class="flex flex-col gap-3">
         <h2 class="text-section max-w-[44rem]">
           Lighter than Gitea. Nicer to spend the day in.
         </h2>
         <p class="lead">
-          GitLab needs gigabytes of RAM and a fleet of services; Gitea and Forgejo are light but look and feel dated. Kova
-          measures lighter still, with a UI you don't mind spending the day in.
+          GitLab needs gigabytes of RAM and a fleet of services. Gitea and Forgejo are light, but look and feel dated.
+          Kova is lighter than both, and the UI is where most of the work went.
         </p>
       </div>
-      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        <div v-for="w in WHY" :key="w.title" class="card p-5 flex flex-col gap-3 reveal">
-          <span class="grid place-items-center size-10 rounded-xl bg-brand/20 text-primary">
-            <svg viewBox="0 0 24 24" class="size-5.5" fill="currentColor" aria-hidden="true"><path :d="w.icon" /></svg>
-          </span>
+      <div class="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
+        <div v-for="w in WHY" :key="w.title" class="hairline !border-x-0 !border-b-0 pt-4 flex flex-col gap-2">
           <h3 class="text-title-medium">
             {{ w.title }}
           </h3>
@@ -112,27 +102,21 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
 
     <!-- Screenshots -->
     <section class="wrap py-12 flex flex-col gap-8">
-      <div class="flex flex-col items-center text-center gap-3 reveal">
-        <span class="eyebrow">See it</span>
+      <div class="flex flex-col gap-3">
         <h2 class="text-section">
-          Everything your team needs, in one place.
+          What it looks like.
         </h2>
       </div>
-      <shot-gallery class="reveal" />
+      <shot-gallery />
     </section>
 
     <!-- Capabilities -->
     <section class="wrap py-12">
       <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-        <div v-for="c in CAPABILITIES" :key="c.title" class="card p-6 flex flex-col gap-4 reveal">
-          <div class="flex items-center gap-3">
-            <span class="grid place-items-center size-10 rounded-xl bg-ember/15 text-ember">
-              <svg viewBox="0 0 24 24" class="size-5.5" fill="currentColor" aria-hidden="true"><path :d="c.icon" /></svg>
-            </span>
-            <h3 class="text-title-large">
-              {{ c.title }}
-            </h3>
-          </div>
+        <div v-for="c in CAPABILITIES" :key="c.title" class="card p-6 flex flex-col gap-4">
+          <h3 class="text-title-large">
+            {{ c.title }}
+          </h3>
           <ul class="list-none p-0 flex flex-col gap-2">
             <li v-for="item in c.items" :key="item" class="flex gap-2.5 text-body-small text-medium-emphasis">
               <span class="mt-[.45rem] size-1.5 shrink-0 rounded-full bg-primary/70" />{{ item }}
@@ -145,10 +129,9 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
     <!-- Phones -->
     <section class="py-16 overflow-hidden">
       <div class="wrap grid gap-10 lg:grid-cols-[22rem_1fr] items-center">
-        <div class="flex flex-col gap-3 reveal">
-          <span class="eyebrow">On a phone</span>
+        <div class="flex flex-col gap-3">
           <h2 class="text-section">
-            Its own layouts, not a squeezed desktop.
+            Phone layouts of its own.
           </h2>
           <p class="lead">
             Navigation along the bottom, tabs that scroll, board columns that snap, drag and drop that works by touch.
@@ -156,7 +139,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
           </p>
         </div>
         <div class="phones flex items-start gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 lg:mx-0 lg:px-0">
-          <div v-for="p in PHONES" :key="p.file" class="phone snap-center shrink-0 reveal">
+          <div v-for="p in PHONES" :key="p.file" class="phone snap-center shrink-0">
             <nuxt-img :src="`/shots/${p.file}.webp`" :alt="p.alt" width="540" height="960" sizes="xs:200px md:230px" densities="x1 x2" loading="lazy" />
           </div>
         </div>
@@ -165,8 +148,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
 
     <!-- Compare -->
     <section id="compare" class="wrap py-16 flex flex-col gap-10">
-      <div class="flex flex-col items-center text-center gap-3 reveal">
-        <span class="eyebrow">Compared</span>
+      <div class="flex flex-col gap-3">
         <h2 class="text-section max-w-[48rem]">
           Measured next to Gitea, Forgejo and GitLab.
         </h2>
@@ -176,11 +158,11 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
         </p>
       </div>
       <div class="grid gap-3 md:grid-cols-2">
-        <bench-bars v-for="c in HOME_CHARTS" :key="c.title" :chart="c" class="reveal" />
+        <bench-bars v-for="c in HOME_CHARTS" :key="c.title" :chart="c" />
       </div>
 
       <div class="flex flex-col gap-4 mt-6">
-        <div class="flex flex-col items-center text-center gap-2 reveal">
+        <div class="flex flex-col gap-2">
           <h3 class="text-headline-small">
             The same page, side by side
           </h3>
@@ -188,7 +170,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
             Drag across the picture: Kova on the left, the other forge on the right.
           </p>
         </div>
-        <compare-slider class="reveal" />
+        <compare-slider />
       </div>
 
       <div class="flex justify-center">
@@ -200,8 +182,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
 
     <!-- Tour -->
     <section id="tour" class="wrap py-16 flex flex-col gap-8">
-      <div class="flex flex-col items-center text-center gap-3 reveal">
-        <span class="eyebrow">The tour</span>
+      <div class="flex flex-col gap-3">
         <h2 class="text-section">
           Fourteen minutes, all of it.
         </h2>
@@ -209,13 +190,12 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
           A small web agency working on a client's website, on Kova's demo data, narrated. Jump to any chapter.
         </p>
       </div>
-      <tour-player class="reveal" />
+      <tour-player />
     </section>
 
     <!-- Run it -->
     <section id="run" class="wrap py-16 flex flex-col gap-8">
-      <div class="flex flex-col items-center text-center gap-3 reveal">
-        <span class="eyebrow">Run it</span>
+      <div class="flex flex-col gap-3">
         <h2 class="text-section">
           One container. Two commands.
         </h2>
@@ -224,16 +204,16 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
           becomes the site admin; everything to back up is the <code class="text-primary">/data</code> volume.
         </p>
       </div>
-      <div class="max-w-[46rem] w-full mx-auto flex flex-col gap-3 reveal">
+      <div class="max-w-[46rem] w-full flex flex-col gap-3">
         <code-block :code="RUN" />
-        <p class="text-body-small text-medium-emphasis text-center">
+        <p class="text-body-small text-medium-emphasis">
           Upgrading is <code>docker compose pull &amp;&amp; docker compose up -d</code>; the database is copied before
           its schema changes. HTTPS with Caddy or nginx, SSH on port 22 and backups are in
           <a :href="`${GITHUB}/blob/main/docs/deploy.md`" target="_blank" rel="noopener" class="text-primary underline underline-offset-3">docs/deploy.md</a>.
         </p>
       </div>
       <div class="grid gap-4 lg:grid-cols-2 mt-4">
-        <div class="min-w-0 flex flex-col gap-3 reveal">
+        <div class="min-w-0 flex flex-col gap-3">
           <div>
             <h3 class="text-title-large">
               CI on runners you already know
@@ -245,7 +225,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
           </div>
           <code-block :code="RUNNER" />
         </div>
-        <div class="min-w-0 flex flex-col gap-3 reveal">
+        <div class="min-w-0 flex flex-col gap-3">
           <div>
             <h3 class="text-title-large">
               Your AI assistant, as you
@@ -262,8 +242,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
 
     <!-- Architecture -->
     <section class="wrap py-16 grid gap-10 lg:grid-cols-[1fr_1.2fr] items-center">
-      <div class="flex flex-col gap-4 reveal">
-        <span class="eyebrow">Under the hood</span>
+      <div class="flex flex-col gap-4">
         <h2 class="text-section">
           Boring on purpose.
         </h2>
@@ -276,7 +255,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
           <span v-for="s in STACK" :key="s" class="rounded-lg hairline bg-surface/60 px-2.5 py-1 text-label-small text-medium-emphasis">{{ s }}</span>
         </div>
       </div>
-      <div class="arch reveal" aria-label="Architecture: browsers and git clients talk to one Node process, which spawns git on bare repositories and keeps the rest in SQLite">
+      <div class="arch" aria-label="Architecture: browsers and git clients talk to one Node process, which spawns git on bare repositories and keeps the rest in SQLite">
         <div class="flex flex-col gap-2">
           <div class="node">
             Browser
@@ -317,15 +296,14 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="wrap py-16 flex flex-col gap-8 max-w-[52rem]">
-      <div class="flex flex-col items-center text-center gap-3 reveal">
-        <span class="eyebrow">FAQ</span>
+    <section id="faq" class="wrap py-16 flex flex-col gap-8">
+      <div class="flex flex-col gap-3">
         <h2 class="text-section">
-          Questions people ask
+          FAQ
         </h2>
       </div>
-      <v-expansion-panels gap="8" :rounded="[20, 20]" flat bg-color="transparent" eager>
-        <v-expansion-panel v-for="f in FAQ" :key="f.q" class="card reveal">
+      <v-expansion-panels class="max-w-[52rem]" gap="8" :rounded="[20, 20]" flat bg-color="transparent" eager>
+        <v-expansion-panel v-for="f in FAQ" :key="f.q" class="card">
           <v-expansion-panel-title class="text-title-medium">
             {{ f.q }}
           </v-expansion-panel-title>
@@ -338,17 +316,18 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
 
     <!-- Closing -->
     <section class="wrap py-10">
-      <div class="closing card relative overflow-hidden px-6 py-14 flex flex-col items-center text-center gap-5 reveal">
-        <img src="/logo.svg" alt="" width="64" height="64" loading="lazy">
-        <h2 class="text-section">
-          Plain git underneath.
-        </h2>
-        <p class="lead">
-          Stop Kova and your repositories still clone. Try it on something you can lose, then on everything else.
-        </p>
-        <div class="flex flex-wrap justify-center gap-3">
+      <div class="card px-6 py-10 sm:px-10 flex flex-col md:flex-row md:items-center gap-6">
+        <div class="flex-1 flex flex-col gap-2">
+          <h2 class="text-section">
+            Plain git underneath.
+          </h2>
+          <p class="lead">
+            Stop Kova and your repositories still clone. Try it on something you can lose, then on everything else.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
           <v-btn to="/#run" :active="false" color="brand" size="large" variant="flat" :append-icon="mdiArrowRight">
-            Get started
+            Install
           </v-btn>
           <v-btn :href="GITHUB" target="_blank" rel="noopener" size="large" variant="outlined" class="!border-on-surface/20" :prepend-icon="mdiGithub">
             Star it on GitHub
@@ -368,9 +347,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
   border-radius: 28px;
   padding: 6px;
   background: linear-gradient(160deg, #3a3f4d, #151820);
-  box-shadow:
-    0 30px 60px -20px rgb(0 0 0 / 0.8),
-    0 0 60px -20px rgba(var(--v-theme-brand), 0.5);
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.8);
 }
 .phone :deep(img) {
   display: block;
@@ -404,12 +381,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
 .node-main {
   padding: 1rem;
   border-color: rgba(var(--v-theme-brand), 0.6);
-  background: linear-gradient(
-    180deg,
-    rgba(var(--v-theme-brand), 0.22),
-    rgba(var(--v-theme-surface-container-low), 0.9)
-  );
-  box-shadow: 0 0 60px -15px rgba(var(--v-theme-brand), 0.7);
+  background: rgba(var(--v-theme-brand), 0.12);
 }
 .sub {
   border-radius: 10px;
@@ -466,12 +438,5 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
     left: 12px;
     translate: 0 -50%;
   }
-}
-
-.closing {
-  background:
-    radial-gradient(40rem 20rem at 50% 0%, rgba(var(--v-theme-brand), 0.35), transparent 70%),
-    radial-gradient(20rem 14rem at 85% 100%, rgba(var(--v-theme-ember), 0.14), transparent 70%),
-    rgb(var(--v-theme-surface-container-low));
 }
 </style>

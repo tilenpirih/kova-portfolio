@@ -10,7 +10,6 @@ const links = [
   { title: 'Features', to: '/#features' },
   { title: 'Compare', to: '/compare' },
   { title: 'Tour', to: '/#tour' },
-  { title: 'Run it', to: '/#run' },
   { title: 'FAQ', to: '/#faq' },
 ]
 const open = ref(false)
@@ -42,7 +41,7 @@ const open = ref(false)
 
       <v-btn :href="GITHUB" target="_blank" rel="noopener" variant="text" :icon="mdiGithub" aria-label="Kova on GitHub" />
       <v-btn to="/#run" :active="false" color="brand" variant="flat" class="hidden sm:inline-flex">
-        Get started
+        Install
       </v-btn>
 
       <popover-root v-model="open">
@@ -54,7 +53,7 @@ const open = ref(false)
             {{ link.title }}
           </nuxt-link>
           <nuxt-link to="/#run" class="site-menu-item text-primary" @click="open = false">
-            Get started
+            Install
           </nuxt-link>
         </popover-content>
       </popover-root>
