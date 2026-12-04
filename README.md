@@ -38,15 +38,18 @@ docker run -p 8080:80 kova-site
 | `app/data/site.ts`           | The words: from Kova's README. The tour's chapters from `scripts/demo-video/.work/out/*-chapters.txt`. |
 | `public/shots`               | Kova's `docs/media` screenshots.                                                                       |
 | `public/forges`              | The benchmark's screenshots of git/git in each forge (`scripts/bench/.work/shots`), as WebP.           |
-| `public/media/trailer*.mp4`  | The trailer (`CUT=blue`) at 1080p30: AV1 (9 MB) for browsers that play it, H.264 (10 MB) for the rest. |
+| `public/media/trailer*.mp4`  | The trailer (`CUT=blue`) at 1080p30: AV1 (8 MB) for browsers that play it, H.264 (10 MB) for the rest. |
 | `public/media/*-poster.webp` | The trailer's frame at 20.2 s; the tour's YouTube thumbnail.                                           |
 | `public/og.jpg`              | The social card, 1200×630, from the same trailer frame.                                                |
 
-Re-encoding the trailer from a new cut:
+Re-encoding the trailer from a new cut (rendered at 4K: scaled down here); the poster and the social card from its frame
+at 20.2 s:
 
 ```sh
-ffmpeg -i kova-trailer-blue.mp4 -vf fps=30 -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 128k public/media/trailer.mp4
-ffmpeg -i kova-trailer-blue.mp4 -vf fps=30 -c:v libsvtav1 -preset 5 -crf 36 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 128k public/media/trailer-av1.mp4
+ffmpeg -i kova-trailer-blue.mp4 -vf fps=30,scale=1920:1080:flags=lanczos -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 128k public/media/trailer.mp4
+ffmpeg -i kova-trailer-blue.mp4 -vf fps=30,scale=1920:1080:flags=lanczos -c:v libsvtav1 -preset 5 -crf 36 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 128k public/media/trailer-av1.mp4
+ffmpeg -ss 20.2 -i kova-trailer-blue.mp4 -frames:v 1 -vf scale=1920:1080:flags=lanczos -c:v libwebp -quality 82 public/media/trailer-poster.webp
+ffmpeg -ss 20.2 -i kova-trailer-blue.mp4 -frames:v 1 -vf scale=1200:675:flags=lanczos,crop=1200:630 -q:v 3 public/og.jpg
 ```
 
 ## Why it's fast
