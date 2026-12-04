@@ -185,7 +185,7 @@ const MCP = `claude mcp add --transport http kova https://git.example.com/api/mc
     <section id="tour" class="wrap py-16 flex flex-col gap-8">
       <div class="flex flex-col gap-3">
         <h2 class="text-section">
-          Fourteen minutes, all of it.
+          Sixteen minutes, all of it.
         </h2>
         <p class="lead">
           A small web agency working on a client's website, on Kova's demo data, narrated. Jump to any chapter.

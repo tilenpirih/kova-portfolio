@@ -33,7 +33,7 @@ const src = computed(() => `https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}
           <span class="grid place-items-center size-8 sm:size-10 rounded-full bg-white text-[#ff0033]">
             <svg viewBox="0 0 24 24" class="size-5 sm:size-6 ml-0.5" fill="currentColor" aria-hidden="true"><path :d="mdiPlay" /></svg>
           </span>
-          <span class="text-label-large sm:text-title-medium"><span class="max-sm:sr-only">Play the tour on YouTube · </span>14 min</span>
+          <span class="text-label-large sm:text-title-medium"><span class="max-sm:sr-only">Play the tour on YouTube · </span>16 min</span>
         </span>
       </button>
     </div>

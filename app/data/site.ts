@@ -1,5 +1,5 @@
 export const GITHUB = 'https://github.com/tilenpirih/kova'
-export const YOUTUBE_ID = 'tvsuHnNdeog'
+export const YOUTUBE_ID = 'kHLaSI3CBms'
 
 // The words are the README's (~/Work/self-hosted-git/README.md).
 export const WHY = [
@@ -41,27 +41,28 @@ export const CAPABILITIES = [
 export const CHAPTERS = [
   ['0:00', 'Intro'],
   ['0:08', 'Sign in and home'],
-  ['0:30', 'A repository'],
-  ['1:04', 'Browsing code'],
-  ['1:43', 'History, branches and releases'],
-  ['2:24', 'Issues and milestones'],
-  ['3:19', 'The kanban board'],
-  ['4:16', 'A pull request, reviewed and merged'],
-  ['5:27', 'Editing in the browser'],
-  ['6:09', 'Your settings: themes, keys, two-factor'],
-  ['7:00', 'Plain git from a terminal'],
-  ['7:37', 'Time tracking'],
-  ['8:15', 'Notifications'],
-  ['8:33', 'Repository settings and webhooks'],
-  ['9:16', 'Organizations and new repositories'],
-  ['9:44', 'Site administration'],
-  ['10:23', 'Subgroups'],
-  ['11:00', 'Issues: branches, confidential, repeating, moving'],
-  ['11:41', 'Reviews on several lines, and reverts'],
-  ['12:09', 'Pinned repositories and snippets'],
-  ['12:36', 'The wiki: folders, search, files'],
-  ['12:57', 'Following, push notifications, access tokens'],
-  ['13:24', 'On a phone'],
+  ['0:38', 'A repository'],
+  ['1:12', 'Browsing code'],
+  ['1:51', 'History, branches and releases'],
+  ['2:35', 'Issues and milestones'],
+  ['3:35', 'The kanban board'],
+  ['4:31', 'A pull request, reviewed and merged'],
+  ['5:43', 'Editing in the browser'],
+  ['6:25', 'Your settings: themes, keys, two-factor, MCP'],
+  ['7:25', 'Plain git and LFS from a terminal'],
+  ['8:18', 'Actions: CI on runners of your own'],
+  ['9:00', 'Time tracking'],
+  ['9:37', 'Notifications'],
+  ['9:56', 'Repository settings, mirrors, webhooks'],
+  ['10:46', 'Organizations, teams, new repositories, migrations'],
+  ['11:41', 'Site administration'],
+  ['12:29', 'Subgroups'],
+  ['13:06', 'Issues: branches, confidential, repeating, moving'],
+  ['13:47', 'Reviews on several lines, conflicts, reverts'],
+  ['14:31', 'Pinned repositories, activity, snippets'],
+  ['15:03', 'The wiki: folders, search, files'],
+  ['15:24', 'Following, push notifications, access tokens'],
+  ['15:51', 'On a phone'],
 ].map(([at, title]) => ({ at: at!, title: title!, s: at!.split(':').reduce((sum, n) => sum * 60 + Number(n), 0) }))
 
 export const FAQ = [
