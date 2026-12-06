@@ -71,7 +71,7 @@ export const FAQ = [
   { q: 'Can I move my repositories in, or out?', a: 'Yes. Migrate from GitHub, GitLab, Gitea or Forgejo, import from a URL, or copy bare repos into the data folder and adopt them. Out is the same: they are plain git, and a push mirror keeps a copy elsewhere up to date.' },
   { q: 'Why SQLite and not Postgres?', a: 'One file next to the repositories, through Node\'s built-in node:sqlite: no server, no native module, nothing to tune. Running on several nodes is not a goal.' },
   { q: 'Will it scale to my company?', a: 'If one machine is enough, very likely, and one machine goes a long way. On 4 cores with the git/git repository, one Kova process served 52 of its heaviest pages a second (about 500 people reading code at the same moment) in under 300 MB of RAM; by GitLab\'s own sizing, the traffic of some 11,000 users. KOVA_WORKERS=4 puts every core to work: twice the pages, ~16,000 by that yardstick. Those are a synthetic test\'s ceilings, so leave room. What Kova doesn\'t do: several machines behind a load balancer, LDAP or SAML (OpenID Connect covers Keycloak, Entra and Authentik), runner fleets, package registries. That\'s GitLab\'s ground.' },
-  { q: 'Is it ready?', a: 'Kova is young and moves fast: there are no releases yet. Try it on something you can lose before you trust it with something you can\'t.' },
+  { q: 'Is it ready?', a: 'Ready to try: releases and their notes are on GitHub, the image on ghcr.io. Kova is young and moves fast, so try it on something you can lose before you trust it with something you can\'t.' },
 ]
 
 export const STACK = ['Nuxt 4', 'Vuetify 4', 'UnoCSS', 'node:sqlite', 'git CLI', '@pierre/trees', '@pierre/diffs', 'ssh2']
