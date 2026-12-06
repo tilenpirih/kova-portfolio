@@ -22,12 +22,16 @@ node scripts/check-assets.mjs   # every image, video and link the pages name exi
 ## Deploy
 
 ```sh
-docker build --build-arg SITE_URL=https://kova.example.com -t kova-site .
-docker run -p 8080:80 kova-site
+./pu.sh   # build, push to registry.ventic.tv/personal/tilen/kova, kubectl apply, roll out
 ```
 
-`SITE_URL` makes `og:image`, `og:url` and the canonical links absolute; without it they point at the placeholder in
-`nuxt.config.ts`.
+Runs at https://kova.tilenpirih.com: `kubernetes/` holds the Deployment and Service (namespace `personal-tilen`) and an
+HTTPRoute on the shared Envoy gateway, whose `*.tilenpirih.com` certificate already covers the name. The image is
+tagged with the commit (`-dirty` with uncommitted changes) and `latest`, which the deployment pulls on every restart.
+The registry is only reachable over the VPN.
+
+To run the image locally: `docker build -t kova-site . && docker run -p 8080:80 kova-site`. `SITE_URL` (a build arg)
+makes `og:image` absolute on another domain; it defaults to https://kova.tilenpirih.com.
 
 ## Where things come from
 

@@ -1,7 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import vuetifyConfig from './vuetify.config'
 
-// og:image must be absolute. ponytail: a placeholder domain until Kova has one; SITE_URL at generate time overrides it.
+// og:image must be absolute. SITE_URL at generate time overrides the domain the site is deployed at.
 const site = (process.env.SITE_URL || 'https://kova.tilenpirih.com').replace(/\/$/, '')
 const description = 'A lightweight self-hosted git forge with a UI people enjoy using: code, pull requests with review, issues on kanban boards and time tracking. One Node process, the git binary and one SQLite file.'
 

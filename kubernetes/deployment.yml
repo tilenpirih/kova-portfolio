@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kova
+  namespace: personal-tilen
+  labels:
+    app: kova
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kova
+  template:
+    metadata:
+      labels:
+        app: kova
+    spec:
+      containers:
+        - name: kova
+          image: registry.ventic.tv/personal/tilen/kova:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 80
+          # Flat files behind nginx: a few MB and next to no CPU.
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 64Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kova
+  namespace: personal-tilen
+  labels:
+    app: kova
+spec:
+  selector:
+    app: kova
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
